@@ -16,10 +16,6 @@ I built this for week 1 of Hack Club's Half Life. I followed the beginner's guid
 
 ## Pictures
 
-| PCB – front | PCB – back |
-| :---: | :---: |
-| ![PCB front](images/pcb_front.png) | ![PCB back](images/pcb_back.png) |
-
 **Schematic (KiCad):**
 
 ![Schematic](https://halflife.hackclub-assets.com/hackclub-half-life/sessions/WyN6YOeG4UtFVFQxcC7rI7Awh9i5F6xj/247f05039c100c661f42a47adec0f73b004388c62f45a4676bb4ce8737e91e2a.png)
@@ -28,11 +24,11 @@ I built this for week 1 of Hack Club's Half Life. I followed the beginner's guid
 
 ![3D model with components](https://halflife.hackclub-assets.com/hackclub-half-life/sessions/WyN6YOeG4UtFVFQxcC7rI7Awh9i5F6xj/7302d0b42a9472cab8ad6dacb19b02c67128ba9cc5e16b148b187145b7d3fd50.png)
 
-**The pet sprite** (drawn in Pixquare, converted with image2cpp):
+**The pet sprite**:
 
 ![Pet sprite](https://halflife.hackclub-assets.com/hackclub-half-life/sessions/WyN6YOeG4UtFVFQxcC7rI7Awh9i5F6xj/d05d4d170b30edc430f4be3b6b8f52f011e7ee4c2b25868d31ffb7847e21467b.png)
 
-**Firmware running in the simulator** (sweat drop, snowflake, and joy expressions):
+**Firmware running in the simulator**:
 
 ![Simulator](https://halflife.hackclub-assets.com/hackclub-half-life/sessions/WyN6YOeG4UtFVFQxcC7rI7Awh9i5F6xj/9ab7c2a956ebe5e8f7b354d6b91c97e3234a5e534aeffa77593809b2e60d5216.png)
 
@@ -58,16 +54,13 @@ The same list is in [BOM.csv](BOM.csv). You'll also need some 2.54 mm male pin h
 | `D1` | GPIO3 | DHT11 DATA (pulled up to 3V3 by R1) |
 | `D2` | GPIO4 | SW1, the menu button (to GND, internal pull-up) |
 | `D3` | GPIO5 | SW2, the stats button (to GND, internal pull-up) |
-| `D4` | GPIO6 | I2C **SCL** (OLED + MPU6050) |
-| `D5` | GPIO7 | I2C **SDA** (OLED + MPU6050) |
+| `D4` | GPIO6 | I2C SCL (OLED + MPU6050) |
+| `D5` | GPIO7 | I2C SDA (OLED + MPU6050) |
 | `3V3` | – | OLED, MPU6050, DHT11, R1 |
 | `GND` | – | Ground pour (both layers) |
 
-> **Note:** on this board, D4 is SCL and D5 is SDA, which is the reverse of the XIAO's default I2C pins. The firmware sets `Wire.begin(SDA = GPIO7, SCL = GPIO6)` to match.
 
 ## Assembly
-
-![Component placement](images/assembly_placement.png)
 
 Every part goes on the **front** (the side with the cat artwork). The "1" marks show pin 1 for each part, which is the square pad on the PCB. Solder the lowest parts first so the board sits flat while you work.
 
